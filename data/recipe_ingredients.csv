@@ -1,0 +1,45 @@
+recipe_id,ingredient,amount,optional
+shakshuka,Eier,4,
+shakshuka,Tomaten (Dose),1 Dose,
+shakshuka,Paprika,1,
+shakshuka,Zwiebel,1,
+shakshuka,Knoblauch,2 Zehen,
+shakshuka,Kreuzkümmel,1 TL,ja
+shakshuka,Petersilie,1 Handvoll,ja
+spaghetti-aglio-olio,Spaghetti,250 g,
+spaghetti-aglio-olio,Knoblauch,4 Zehen,
+spaghetti-aglio-olio,Chili,1,
+spaghetti-aglio-olio,Olivenöl,6 EL,
+spaghetti-aglio-olio,Petersilie,1 Handvoll,ja
+spaghetti-aglio-olio,Parmesan,30 g,ja
+linsen-dal,Rote Linsen,250 g,
+linsen-dal,Kokosmilch,1 Dose,
+linsen-dal,Tomaten (Dose),1 Dose,
+linsen-dal,Zwiebel,1,
+linsen-dal,Knoblauch,2 Zehen,
+linsen-dal,Ingwer,1 Stück,
+linsen-dal,Currypulver,2 TL,
+linsen-dal,Zitrone,1/2,ja
+linsen-dal,Reis,200 g,ja
+kartoffelsuppe,Kartoffeln,800 g,
+kartoffelsuppe,Karotten,2,
+kartoffelsuppe,Lauch,1 Stange,
+kartoffelsuppe,Zwiebel,1,
+kartoffelsuppe,Gemüsebrühe,1 l,
+kartoffelsuppe,Butter,1 EL,
+kartoffelsuppe,Sahne,100 ml,ja
+kartoffelsuppe,Majoran,1 TL,ja
+kartoffelsuppe,Würstchen,4,ja
+haehnchen-curry,Hähnchenbrust,500 g,
+haehnchen-curry,Kokosmilch,1 Dose,
+haehnchen-curry,Paprika,2,
+haehnchen-curry,Zwiebel,1,
+haehnchen-curry,Knoblauch,2 Zehen,
+haehnchen-curry,Currypaste,2 EL,
+haehnchen-curry,Reis,300 g,ja
+pfannkuchen,Mehl,200 g,
+pfannkuchen,Eier,3,
+pfannkuchen,Milch,400 ml,
+pfannkuchen,Butter,2 EL,
+pfannkuchen,Zucker,,ja
+pfannkuchen,Apfelmus,,ja
