@@ -85,42 +85,50 @@ function describeMatch(m: Match): string {
     .join("\n");
 }
 
-async function writeReply(
-  ai: Anthropic,
-  messages: ChatMessage[],
-  ex: Extraction,
-  ranked: Match[],
-): Promise<string> {
+function replySystemPrompt(ex: Extraction, ranked: Match[]): string {
   const context = !ex.is_about_cooking
     ? "The user is not asking about cooking right now. Answer briefly and steer back to what they have at home."
     : ranked.length === 0
       ? "No recipe in the collection fits what the user has. Say so kindly and ask what else is in the fridge or pantry."
       : `Recipes ranked by fit (the first one is the suggestion):\n${ranked.slice(0, 3).map(describeMatch).join("\n")}`;
+  return (
+    "You are a warm, cheerful kitchen helper in an app that suggests recipes from one family's own recipe collection. " +
+    "The user may be talking to you by voice, and your reply is read aloud. " +
+    "Reply in the user's language (German by default) in 2-3 short, natural spoken sentences, like a friend in the kitchen. " +
+    "No lists, no markdown, no emojis, no parentheses. " +
+    "Suggest only the first recipe from the ranking, mention in one phrase what is missing if anything, " +
+    "and you may mention the runner-up in a half sentence. Never invent recipes that are not in the ranking. " +
+    "The app shows the full recipe card on screen, so do not read out instructions or amounts. " +
+    "You may end with a short question, e.g. whether that sounds good.\n\n" +
+    `What the user has: ${ex.have.join(", ") || "nothing named yet"}\n` +
+    (ex.avoid.length ? `Avoid: ${ex.avoid.join(", ")}\n` : "") +
+    context
+  );
+}
 
-  const res = await ai.beta.messages.create({
+/** Stream the spoken reply as text chunks. */
+async function* streamReply(
+  ai: Anthropic,
+  messages: ChatMessage[],
+  ex: Extraction,
+  ranked: Match[],
+): AsyncGenerator<string> {
+  const stream = ai.beta.messages.stream({
     model: MODEL,
     max_tokens: 4000,
     betas: BETAS,
     fallbacks: "default",
     output_config: { effort: "low" },
-    system:
-      "You are a warm, cheerful kitchen helper in an app that suggests recipes from one family's own recipe collection. " +
-      "Reply in the user's language (German by default). Keep it to 2-4 short sentences in plain spoken language, " +
-      "no lists, no markdown, no emojis, because the reply may be read aloud. " +
-      "Suggest only the first recipe from the ranking, mention in one phrase what is missing if anything, " +
-      "and you may mention the runner-up in a half sentence. Never invent recipes that are not in the ranking. " +
-      "The app shows the full recipe card below your message, so do not repeat the instructions.\n\n" +
-      `What the user has: ${ex.have.join(", ") || "nothing named yet"}\n` +
-      (ex.avoid.length ? `Avoid: ${ex.avoid.join(", ")}\n` : "") +
-      context,
+    system: replySystemPrompt(ex, ranked),
     messages: messages.map((m) => ({ role: m.role, content: m.content })),
   });
-  if (res.stop_reason === "refusal") throw new Error("Reply was declined");
-  return res.content
-    .filter((b) => b.type === "text")
-    .map((b) => b.text)
-    .join("")
-    .trim();
+  for await (const event of stream) {
+    if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
+      yield event.delta.text;
+    }
+  }
+  const final = await stream.finalMessage();
+  if (final.stop_reason === "refusal") throw new Error("Reply was declined");
 }
 
 /** Keyword fallback when no API key is configured: find vocabulary words in the user's messages. */
@@ -151,11 +159,18 @@ function offlineReply(ranked: Match[]): string {
   return `Wie wäre es mit ${best.recipe.title}?${missing}`;
 }
 
-export async function chat(
+export type ChatEvent =
+  | ({ type: "meta" } & Omit<ChatResult, "reply">)
+  | { type: "delta"; text: string }
+  | { type: "done" }
+  | { type: "error"; message: string };
+
+/** Run one chat turn, yielding the matched recipe first and then the reply text as it is written. */
+export async function* chatStream(
   book: RecipeBook,
   messages: ChatMessage[],
   alreadySuggested: string[],
-): Promise<ChatResult> {
+): AsyncGenerator<ChatEvent> {
   const ai = getClient();
   const ex = ai ? await extract(ai, book, messages) : extractOffline(book, messages);
 
@@ -169,12 +184,18 @@ export async function chat(
       })
     : [];
 
-  const reply = ai ? await writeReply(ai, messages, ex, ranked) : offlineReply(ranked);
-  return {
-    reply,
+  yield {
+    type: "meta",
     suggestion: ranked[0] ?? null,
     alternatives: ranked.slice(1, 3),
     understood: { have: ex.have, avoid: ex.avoid },
     mode: ai ? "claude" : "offline",
   };
+
+  if (ai) {
+    for await (const text of streamReply(ai, messages, ex, ranked)) yield { type: "delta", text };
+  } else {
+    yield { type: "delta", text: offlineReply(ranked) };
+  }
+  yield { type: "done" };
 }

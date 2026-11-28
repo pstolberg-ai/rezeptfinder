@@ -6,6 +6,7 @@ export type MatchView = {
   recipe: {
     id: string;
     title: string;
+    emoji?: string;
     description: string;
     servings: number | null;
     minutes: number | null;
@@ -21,26 +22,40 @@ export default function RecipeCard({ match }: { match: MatchView }) {
   const [open, setOpen] = useState(false);
   const { recipe } = match;
   const missing = new Set(match.missingRequired);
-  const meta = [
-    recipe.minutes ? `${recipe.minutes} Min.` : null,
-    recipe.servings ? `${recipe.servings} Portionen` : null,
-    ...recipe.tags,
-  ].filter(Boolean);
+  const pct = Math.round(match.coverage * 100);
 
   return (
     <article className="card">
-      <header>
-        <h2>{recipe.title}</h2>
-        {recipe.description && <p className="desc">{recipe.description}</p>}
-        {meta.length > 0 && <p className="meta">{meta.join(" · ")}</p>}
-        <p className={`fit ${missing.size ? "partial" : "full"}`}>
-          {missing.size
-            ? `Es fehlt: ${match.missingRequired.join(", ")}`
-            : "Du hast alles, was du brauchst"}
+      <div className="card-top">
+        <div className="emoji" aria-hidden>
+          {recipe.emoji || "🍽️"}
+        </div>
+        <div className="card-head">
+          <h2>{recipe.title}</h2>
+          {recipe.description && <p className="desc">{recipe.description}</p>}
+          <div className="pills">
+            {recipe.minutes && <span className="pill">⏱ {recipe.minutes} Min.</span>}
+            {recipe.servings && <span className="pill">👥 {recipe.servings}</span>}
+            {recipe.tags.map((t) => (
+              <span key={t} className="pill">
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="fit">
+        <div className="meter" aria-hidden>
+          <span style={{ width: `${pct}%` }} />
+        </div>
+        <p className={missing.size ? "partial" : "full"}>
+          {missing.size ? `Es fehlt: ${match.missingRequired.join(", ")}` : "Du hast alles da"}
         </p>
-      </header>
-      <button className="toggle" onClick={() => setOpen(!open)}>
-        {open ? "Rezept zuklappen" : "Ganzes Rezept zeigen"}
+      </div>
+
+      <button className="toggle" onClick={() => setOpen(!open)} aria-expanded={open}>
+        {open ? "Rezept zuklappen" : "Ganzes Rezept ansehen"}
       </button>
       {open && (
         <div className="details">
@@ -48,8 +63,11 @@ export default function RecipeCard({ match }: { match: MatchView }) {
           <ul>
             {recipe.ingredients.map((i) => (
               <li key={i.name} className={missing.has(i.name) ? "missing" : ""}>
-                {i.amount && <span className="amount">{i.amount}</span>} {i.name}
-                {i.optional && <span className="opt"> (optional)</span>}
+                <span className="amount">{i.amount}</span>
+                <span>
+                  {i.name}
+                  {i.optional && <span className="opt"> · optional</span>}
+                </span>
               </li>
             ))}
           </ul>

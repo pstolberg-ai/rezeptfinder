@@ -13,6 +13,8 @@ export type RecipeIngredient = {
 export type Recipe = {
   id: string;
   title: string;
+  /** Optional emoji shown on the recipe card. */
+  emoji: string;
   description: string;
   servings: number | null;
   minutes: number | null;
@@ -71,6 +73,7 @@ export function loadRecipeBook(dataDir = path.join(process.cwd(), "data")): Reci
     recipes.set(id, {
       id,
       title: row.title,
+      emoji: row.emoji ?? "",
       description: row.description ?? "",
       servings: toNumber(row.servings),
       minutes: toNumber(row.minutes),

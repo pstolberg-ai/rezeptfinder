@@ -4,8 +4,8 @@ Tell the app what you have at home, and it suggests one recipe from a family's o
 
 Live: https://rezeptfinder-black.vercel.app (deploys automatically from `main`).
 
-- **Chat** in German (or any language): "Ich hab Eier, Tomaten und eine Paprika".
-- **Voice**: mic button for speaking and a "read answers aloud" toggle, using the browser's built-in speech (Chrome, Edge, Safari).
+- **Talk to it** (default): tap the orb once and just talk. It listens, answers out loud, and listens again, like a phone call. Tap while it talks to interrupt.
+- **Or type** in the "Schreiben" tab.
 - **Recipe card** with what's missing, the full ingredient list and the steps.
 
 ## How it works
@@ -30,6 +30,7 @@ Three spreadsheets in [`data/`](data/), editable in Excel, Numbers or Google She
 |---|---|---|
 | `id` | `kartoffelsuppe` | short unique name, no spaces |
 | `title` | `Kartoffelsuppe` | |
+| `emoji` | `🥣` | optional, shown on the recipe card |
 | `description` | `Herzhafte Suppe für kalte Tage` | optional |
 | `servings` | `4` | optional |
 | `minutes` | `40` | optional, used for "only 20 minutes" |
@@ -72,9 +73,12 @@ npm test                     # data checks and matching tests
 
 To keep it private to the family, turn on Vercel's password protection or share the URL only with them.
 
-## Voice (phase 2)
+## Voice
 
-All voice code lives in [`components/voice.ts`](components/voice.ts) behind two functions, `useSpeechInput` and `speak`. Today they use the free browser speech APIs. For a more natural voice, swap that file for a cloud speech-to-text and text-to-speech provider; the chat logic and the `/api/chat` endpoint (text in, text out) stay the same.
+- **Listening** uses the browser's speech recognition: free, no key. Works in Chrome, Edge and Safari (incl. iPhone). Firefox has none, so the app offers typing instead.
+- **Speaking**: with `ELEVENLABS_API_KEY` set in Vercel, replies use ElevenLabs (natural voice, model `eleven_flash_v2_5`). Optional: `ELEVENLABS_VOICE_ID` to pick a voice. Without a key, the browser's built-in German voice is used.
+- Replies stream in, and the app starts speaking after the first sentence, so it feels quick.
+- All voice code is in [`components/voice.ts`](components/voice.ts); the conversation loop is in [`components/VoiceView.tsx`](components/VoiceView.tsx).
 
 ## Code map
 
@@ -84,6 +88,10 @@ All voice code lives in [`components/voice.ts`](components/voice.ts) behind two 
 | `lib/match.ts` | scores recipes against what the user has |
 | `lib/assistant.ts` | the two Claude calls, plus the offline fallback |
 | `app/api/chat/route.ts` | chat endpoint |
-| `components/Chat.tsx` | chat UI |
+| `components/App.tsx` | page shell, switch between talking and typing |
+| `components/VoiceView.tsx` | voice conversation (listen, think, speak, repeat) |
+| `components/ChatView.tsx` | text chat |
+| `components/useConversation.ts` | shared conversation state, reads the streamed reply |
+| `app/api/tts/route.ts` | optional ElevenLabs voice |
 | `components/RecipeCard.tsx` | recipe card |
-| `components/voice.ts` | speech input and output |
+| `components/voice.ts` | listening, sentence splitting, speaking |
