@@ -9,7 +9,7 @@ export const runtime = "nodejs";
  * Without a key, GET reports {enabled:false} and the app uses the browser's built-in voice.
  */
 const VOICE_ID = process.env.ELEVENLABS_VOICE_ID || "21m00Tcm4TlvDq8ikWAM";
-// Flash v2.5 is ElevenLabs' low-latency multilingual model; it speaks German well.
+// Flash v2.5 is ElevenLabs' low-latency model.
 const MODEL_ID = process.env.ELEVENLABS_MODEL_ID || "eleven_flash_v2_5";
 
 export async function GET() {
@@ -23,7 +23,7 @@ export async function POST(req: Request) {
   if (!key) return NextResponse.json({ error: "TTS not configured" }, { status: 404 });
 
   const parsed = Body.safeParse(await req.json().catch(() => null));
-  if (!parsed.success) return NextResponse.json({ error: "Ungültige Anfrage" }, { status: 400 });
+  if (!parsed.success) return NextResponse.json({ error: "Invalid request" }, { status: 400 });
 
   const res = await fetch(
     `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(VOICE_ID)}?output_format=mp3_44100_64`,
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
         text: parsed.data.text,
         model_id: MODEL_ID,
         // Language enforcement is only supported by the newer models.
-        ...(/2_5|v3/.test(MODEL_ID) ? { language_code: "de" } : {}),
+        ...(/2_5|v3/.test(MODEL_ID) ? { language_code: "en" } : {}),
         voice_settings: { stability: 0.45, similarity_boost: 0.8 },
       }),
     },

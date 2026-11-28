@@ -34,7 +34,7 @@ export default function RecipeCard({ match }: { match: MatchView }) {
           <h2>{recipe.title}</h2>
           {recipe.description && <p className="desc">{recipe.description}</p>}
           <div className="pills">
-            {recipe.minutes && <span className="pill">⏱ {recipe.minutes} Min.</span>}
+            {recipe.minutes && <span className="pill">⏱ {recipe.minutes} min</span>}
             {recipe.servings && <span className="pill">👥 {recipe.servings}</span>}
             {recipe.tags.map((t) => (
               <span key={t} className="pill">
@@ -50,16 +50,16 @@ export default function RecipeCard({ match }: { match: MatchView }) {
           <span style={{ width: `${pct}%` }} />
         </div>
         <p className={missing.size ? "partial" : "full"}>
-          {missing.size ? `Es fehlt: ${match.missingRequired.join(", ")}` : "Du hast alles da"}
+          {missing.size ? `Missing: ${match.missingRequired.join(", ")}` : "You have everything"}
         </p>
       </div>
 
       <button className="toggle" onClick={() => setOpen(!open)} aria-expanded={open}>
-        {open ? "Rezept zuklappen" : "Ganzes Rezept ansehen"}
+        {open ? "Hide recipe" : "See full recipe"}
       </button>
       {open && (
         <div className="details">
-          <h3>Zutaten</h3>
+          <h3>Ingredients</h3>
           <ul>
             {recipe.ingredients.map((i) => (
               <li key={i.name} className={missing.has(i.name) ? "missing" : ""}>
@@ -71,7 +71,7 @@ export default function RecipeCard({ match }: { match: MatchView }) {
               </li>
             ))}
           </ul>
-          <h3>Zubereitung</h3>
+          <h3>Method</h3>
           <p className="steps">{recipe.instructions}</p>
         </div>
       )}

@@ -31,7 +31,7 @@ export type RecipeBook = {
   vocabulary: string[];
 };
 
-const YES = new Set(["ja", "yes", "y", "x", "1", "true", "optional"]);
+const YES = new Set(["yes", "y", "x", "1", "true", "optional", "ja"]);
 
 function readCsv(file: string): Record<string, string>[] {
   // Strip a BOM; Excel adds one when saving "CSV UTF-8".

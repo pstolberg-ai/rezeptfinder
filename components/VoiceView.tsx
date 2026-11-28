@@ -17,11 +17,11 @@ import {
 type Status = "idle" | "listening" | "thinking" | "speaking" | "paused";
 
 const LABEL: Record<Status, string> = {
-  idle: "Tippen und loslegen",
-  listening: "Ich höre zu …",
-  thinking: "Ich überlege …",
-  speaking: "Tippen zum Unterbrechen",
-  paused: "Tippen zum Weitersprechen",
+  idle: "Tap and start talking",
+  listening: "Listening …",
+  thinking: "Thinking …",
+  speaking: "Tap to interrupt",
+  paused: "Tap to keep talking",
 };
 
 export default function VoiceView({
@@ -71,8 +71,8 @@ export default function VoiceView({
         setStatus("idle");
         setMicError(
           code === "not-allowed" || code === "service-not-allowed"
-            ? "Bitte erlaube den Zugriff aufs Mikrofon, dann klappt's."
-            : "Das Mikrofon hat gerade nicht funktioniert. Versuch es nochmal.",
+            ? "Please allow microphone access and try again."
+            : "The microphone didn't work just now. Please try again.",
         );
       },
       onDone: (text) => {
@@ -146,10 +146,10 @@ export default function VoiceView({
     return (
       <div className="voice unsupported">
         <p>
-          Dieser Browser kann leider nicht zuhören. Am besten klappt es in Chrome, Edge oder Safari.
+          This browser can't listen, unfortunately. It works best in Chrome, Edge or Safari.
         </p>
         <button className="btn" onClick={onUseText}>
-          Stattdessen schreiben
+          Type instead
         </button>
       </div>
     );
@@ -181,7 +181,7 @@ export default function VoiceView({
         </p>
         {status !== "idle" && (
           <button className="link" onClick={end}>
-            Gespräch beenden
+            End conversation
           </button>
         )}
       </div>
@@ -189,11 +189,11 @@ export default function VoiceView({
       <div className="captions">
         {micError && <p className="error">{micError}</p>}
         {convo.error && <p className="error">{convo.error}</p>}
-        {caption && <p className="said">„{caption}“</p>}
+        {caption && <p className="said">“{caption}”</p>}
         {lastAssistant?.content && <p className="answer">{lastAssistant.content}</p>}
         {!caption && !lastAssistant && status === "idle" && (
           <p className="hint">
-            Sag zum Beispiel: <em>„Ich hab noch Kartoffeln, Karotten und Lauch.“</em>
+            Try saying: <em>“I’ve got some potatoes, carrots and a leek.”</em>
           </p>
         )}
       </div>

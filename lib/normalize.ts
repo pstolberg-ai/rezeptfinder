@@ -1,6 +1,6 @@
 /**
  * Turn an ingredient name into a matching key:
- * "Tomaten (Dose)" -> "tomaten", "Olivenöl" -> "olivenoel", "  Eier " -> "eier".
+ * "Tomatoes (canned)" -> "tomatoes", "Crème fraîche" -> "creme fraiche", "  Eggs " -> "eggs".
  */
 export function normalize(name: string): string {
   return name

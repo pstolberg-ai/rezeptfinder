@@ -19,16 +19,16 @@ export default function App() {
             🥘
           </span>
           <div>
-            <h1>Rezeptfinder</h1>
-            <p>Sag, was du da hast. Ich such dir was aus.</p>
+            <h1>Recipe Finder</h1>
+            <p>Tell me what you have. I’ll pick a recipe.</p>
           </div>
         </div>
-        <div className="switch" role="tablist" aria-label="Eingabe">
+        <div className="switch" role="tablist" aria-label="Input">
           <button role="tab" aria-selected={mode === "voice"} onClick={() => setMode("voice")}>
-            Sprechen
+            Talk
           </button>
           <button role="tab" aria-selected={mode === "text"} onClick={() => setMode("text")}>
-            Schreiben
+            Type
           </button>
         </div>
       </header>

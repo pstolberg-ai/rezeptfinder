@@ -1,93 +1,93 @@
 recipe_id,ingredient,amount,optional
-shakshuka,Eier,4,
-shakshuka,Tomaten (Dose),1 Dose,
-shakshuka,Paprika,1,
-shakshuka,Zwiebel,1,
-shakshuka,Knoblauch,2 Zehen,
-shakshuka,Kreuzkümmel,1 TL,ja
-shakshuka,Petersilie,1 Handvoll,ja
+shakshuka,Eggs,4,
+shakshuka,Canned tomatoes,1 can,
+shakshuka,Bell pepper,1,
+shakshuka,Onion,1,
+shakshuka,Garlic,2 cloves,
+shakshuka,Cumin,1 tsp,yes
+shakshuka,Parsley,1 handful,yes
 spaghetti-aglio-olio,Spaghetti,250 g,
-spaghetti-aglio-olio,Knoblauch,4 Zehen,
+spaghetti-aglio-olio,Garlic,4 cloves,
 spaghetti-aglio-olio,Chili,1,
-spaghetti-aglio-olio,Olivenöl,6 EL,
-spaghetti-aglio-olio,Petersilie,1 Handvoll,ja
-spaghetti-aglio-olio,Parmesan,30 g,ja
-linsen-dal,Rote Linsen,250 g,
-linsen-dal,Kokosmilch,1 Dose,
-linsen-dal,Tomaten (Dose),1 Dose,
-linsen-dal,Zwiebel,1,
-linsen-dal,Knoblauch,2 Zehen,
-linsen-dal,Ingwer,1 Stück,
-linsen-dal,Currypulver,2 TL,
-linsen-dal,Zitrone,1/2,ja
-linsen-dal,Reis,200 g,ja
-kartoffelsuppe,Kartoffeln,800 g,
-kartoffelsuppe,Karotten,2,
-kartoffelsuppe,Lauch,1 Stange,
-kartoffelsuppe,Zwiebel,1,
-kartoffelsuppe,Gemüsebrühe,1 l,
-kartoffelsuppe,Butter,1 EL,
-kartoffelsuppe,Sahne,100 ml,ja
-kartoffelsuppe,Majoran,1 TL,ja
-kartoffelsuppe,Würstchen,4,ja
-haehnchen-curry,Hähnchenbrust,500 g,
-haehnchen-curry,Kokosmilch,1 Dose,
-haehnchen-curry,Paprika,2,
-haehnchen-curry,Zwiebel,1,
-haehnchen-curry,Knoblauch,2 Zehen,
-haehnchen-curry,Currypaste,2 EL,
-haehnchen-curry,Reis,300 g,ja
-pfannkuchen,Mehl,200 g,
-pfannkuchen,Eier,3,
-pfannkuchen,Milch,400 ml,
-pfannkuchen,Butter,2 EL,
-pfannkuchen,Zucker,,ja
-pfannkuchen,Apfelmus,,ja
-ofengemuese-feta,Kartoffeln,600 g,
-ofengemuese-feta,Karotten,3,
-ofengemuese-feta,Paprika,2,
-ofengemuese-feta,Zwiebel,1,
+spaghetti-aglio-olio,Olive oil,6 tbsp,
+spaghetti-aglio-olio,Parsley,1 handful,yes
+spaghetti-aglio-olio,Parmesan,30 g,yes
+linsen-dal,Red lentils,250 g,
+linsen-dal,Coconut milk,1 can,
+linsen-dal,Canned tomatoes,1 can,
+linsen-dal,Onion,1,
+linsen-dal,Garlic,2 cloves,
+linsen-dal,Ginger,1 piece,
+linsen-dal,Curry powder,2 tsp,
+linsen-dal,Lemon,1/2,yes
+linsen-dal,Rice,200 g,yes
+kartoffelsuppe,Potatoes,800 g,
+kartoffelsuppe,Carrots,2,
+kartoffelsuppe,Leek,1 stalk,
+kartoffelsuppe,Onion,1,
+kartoffelsuppe,Vegetable stock,1 l,
+kartoffelsuppe,Butter,1 tbsp,
+kartoffelsuppe,Cream,100 ml,yes
+kartoffelsuppe,Marjoram,1 tsp,yes
+kartoffelsuppe,Sausages,4,yes
+haehnchen-curry,Chicken breast,500 g,
+haehnchen-curry,Coconut milk,1 can,
+haehnchen-curry,Bell pepper,2,
+haehnchen-curry,Onion,1,
+haehnchen-curry,Garlic,2 cloves,
+haehnchen-curry,Curry paste,2 tbsp,
+haehnchen-curry,Rice,300 g,yes
+pfannkuchen,Flour,200 g,
+pfannkuchen,Eggs,3,
+pfannkuchen,Milk,400 ml,
+pfannkuchen,Butter,2 tbsp,
+pfannkuchen,Sugar,,yes
+pfannkuchen,Apple sauce,,yes
+ofengemuese-feta,Potatoes,600 g,
+ofengemuese-feta,Carrots,3,
+ofengemuese-feta,Bell pepper,2,
+ofengemuese-feta,Onion,1,
 ofengemuese-feta,Feta,200 g,
-ofengemuese-feta,Olivenöl,3 EL,
-ofengemuese-feta,Rosmarin,2 Zweige,ja
-kaesespaetzle,Mehl,400 g,
-kaesespaetzle,Eier,4,
-kaesespaetzle,Bergkäse,200 g,
-kaesespaetzle,Zwiebel,2,
-kaesespaetzle,Butter,2 EL,
-kaesespaetzle,Schnittlauch,,ja
+ofengemuese-feta,Olive oil,3 tbsp,
+ofengemuese-feta,Rosemary,2 sprigs,yes
+kaesespaetzle,Flour,400 g,
+kaesespaetzle,Eggs,4,
+kaesespaetzle,Mountain cheese,200 g,
+kaesespaetzle,Onion,2,
+kaesespaetzle,Butter,2 tbsp,
+kaesespaetzle,Chives,,yes
 spaghetti-bolognese,Spaghetti,400 g,
-spaghetti-bolognese,Hackfleisch,500 g,
-spaghetti-bolognese,Tomaten (Dose),2 Dosen,
-spaghetti-bolognese,Zwiebel,1,
-spaghetti-bolognese,Karotten,1,
-spaghetti-bolognese,Knoblauch,2 Zehen,
-spaghetti-bolognese,Tomatenmark,2 EL,
-spaghetti-bolognese,Parmesan,50 g,ja
-tomatensuppe,Tomaten (Dose),2 Dosen,
-tomatensuppe,Zwiebel,1,
-tomatensuppe,Knoblauch,1 Zehe,
-tomatensuppe,Gemüsebrühe,500 ml,
-tomatensuppe,Olivenöl,2 EL,
-tomatensuppe,Sahne,100 ml,ja
-tomatensuppe,Basilikum,1 Handvoll,ja
-omelett,Eier,3,
-omelett,Milch,2 EL,
-omelett,Butter,1 TL,
-omelett,Käse,30 g,ja
-omelett,Schnittlauch,,ja
-griechischer-salat,Gurke,1,
-griechischer-salat,Tomaten,3,
-griechischer-salat,Paprika,1,
-griechischer-salat,Rote Zwiebel,1,
+spaghetti-bolognese,Ground beef,500 g,
+spaghetti-bolognese,Canned tomatoes,2 cans,
+spaghetti-bolognese,Onion,1,
+spaghetti-bolognese,Carrots,1,
+spaghetti-bolognese,Garlic,2 cloves,
+spaghetti-bolognese,Tomato paste,2 tbsp,
+spaghetti-bolognese,Parmesan,50 g,yes
+tomatensuppe,Canned tomatoes,2 cans,
+tomatensuppe,Onion,1,
+tomatensuppe,Garlic,1 clove,
+tomatensuppe,Vegetable stock,500 ml,
+tomatensuppe,Olive oil,2 tbsp,
+tomatensuppe,Cream,100 ml,yes
+tomatensuppe,Basil,1 handful,yes
+omelett,Eggs,3,
+omelett,Milk,2 tbsp,
+omelett,Butter,1 tsp,
+omelett,Cheese,30 g,yes
+omelett,Chives,,yes
+griechischer-salat,Cucumber,1,
+griechischer-salat,Tomatoes,3,
+griechischer-salat,Bell pepper,1,
+griechischer-salat,Red onion,1,
 griechischer-salat,Feta,200 g,
-griechischer-salat,Oliven,1 Handvoll,
-griechischer-salat,Olivenöl,4 EL,
-griechischer-salat,Oregano,1 TL,ja
-griechischer-salat,Zitrone,1/2,ja
-pilzpfanne,Champignons,400 g,
-pilzpfanne,Zwiebel,1,
-pilzpfanne,Sahne,200 ml,
-pilzpfanne,Butter,2 EL,
-pilzpfanne,Petersilie,1 Handvoll,ja
-pilzpfanne,Semmelknödel,4,ja
+griechischer-salat,Olives,1 handful,
+griechischer-salat,Olive oil,4 tbsp,
+griechischer-salat,Oregano,1 tsp,yes
+griechischer-salat,Lemon,1/2,yes
+pilzpfanne,Mushrooms,400 g,
+pilzpfanne,Onion,1,
+pilzpfanne,Cream,200 ml,
+pilzpfanne,Butter,2 tbsp,
+pilzpfanne,Parsley,1 handful,yes
+pilzpfanne,Bread dumplings,4,yes

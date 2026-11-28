@@ -5,9 +5,9 @@ import RecipeCard from "./RecipeCard";
 import type { useConversation } from "./useConversation";
 
 const EXAMPLES = [
-  "Ich hab Eier, Tomaten und eine Paprika",
-  "Kartoffeln, Karotten und Lauch",
-  "Nudeln und Knoblauch, aber nur 15 Minuten Zeit",
+  "I have eggs, a can of tomatoes and a bell pepper",
+  "Potatoes, carrots and a leek",
+  "Spaghetti and garlic, but only 15 minutes",
 ];
 
 export default function ChatView({ convo }: { convo: ReturnType<typeof useConversation> }) {
@@ -41,13 +41,13 @@ export default function ChatView({ convo }: { convo: ReturnType<typeof useConver
           <div key={i} className={`turn ${t.role}`}>
             {(t.content || t.pending) && (
               <div className={`bubble ${t.pending && !t.content ? "typing" : ""}`}>
-                {t.content || <span className="dots" aria-label="Ich überlege"><i /><i /><i /></span>}
+                {t.content || <span className="dots" aria-label="Thinking"><i /><i /><i /></span>}
               </div>
             )}
             {t.suggestion && <RecipeCard match={t.suggestion} />}
             {!t.pending && t.alternatives && t.alternatives.length > 0 && (
               <p className="alts">
-                Auch möglich: {t.alternatives.map((a) => a.recipe.title).join(", ")}
+                Also possible: {t.alternatives.map((a) => a.recipe.title).join(", ")}
               </p>
             )}
           </div>
@@ -65,10 +65,10 @@ export default function ChatView({ convo }: { convo: ReturnType<typeof useConver
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Was hast du da?"
-          aria-label="Nachricht"
+          placeholder="What do you have?"
+          aria-label="Message"
         />
-        <button type="submit" className="send" disabled={busy || !input.trim()} aria-label="Senden">
+        <button type="submit" className="send" disabled={busy || !input.trim()} aria-label="Send">
           ↑
         </button>
       </form>

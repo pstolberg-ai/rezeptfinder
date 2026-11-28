@@ -1,11 +1,11 @@
-# Rezeptfinder
+# Recipe Finder
 
 Tell the app what you have at home, and it suggests one recipe from a family's own recipe collection.
 
 Live: https://rezeptfinder-black.vercel.app (deploys automatically from `main`).
 
 - **Talk to it** (default): tap the orb once and just talk. It listens, answers out loud, and listens again, like a phone call. Tap while it talks to interrupt.
-- **Or type** in the "Schreiben" tab.
+- **Or type** in the "Type" tab.
 - **Recipe card** with what's missing, the full ingredient list and the steps.
 
 ## How it works
@@ -28,23 +28,23 @@ Three spreadsheets in [`data/`](data/), editable in Excel, Numbers or Google She
 
 | column | example | notes |
 |---|---|---|
-| `id` | `kartoffelsuppe` | short unique name, no spaces |
-| `title` | `Kartoffelsuppe` | |
+| `id` | `potato-soup` | short unique name, no spaces |
+| `title` | `Potato Soup` | |
 | `emoji` | `🥣` | optional, shown on the recipe card |
-| `description` | `Herzhafte Suppe für kalte Tage` | optional |
+| `description` | `Hearty soup for cold days` | optional |
 | `servings` | `4` | optional |
 | `minutes` | `40` | optional, used for "only 20 minutes" |
-| `tags` | `vegetarisch;schnell` | optional, separated by `;` |
-| `instructions` | `Zwiebel würfeln ...` | the steps, as free text |
+| `tags` | `vegetarian;quick` | optional, separated by `;` |
+| `instructions` | `Dice the onion ...` | the steps, as free text |
 
 **`recipe_ingredients.csv`**: one row per ingredient of a recipe
 
 | column | example | notes |
 |---|---|---|
-| `recipe_id` | `kartoffelsuppe` | must match an `id` in recipes.csv |
-| `ingredient` | `Kartoffeln` | use the same spelling across recipes ("Zwiebel", not sometimes "Zwiebeln") |
+| `recipe_id` | `potato-soup` | must match an `id` in recipes.csv |
+| `ingredient` | `Potatoes` | use the same spelling across recipes ("Onion", not sometimes "Onions") |
 | `amount` | `800 g` | free text, optional |
-| `optional` | `ja` | leave empty for required ingredients |
+| `optional` | `yes` | leave empty for required ingredients |
 
 **`basics.csv`**: ingredients assumed to be in every kitchen (salt, pepper, oil, ...).
 
@@ -78,7 +78,7 @@ To keep it private to the family, turn on Vercel's password protection or share 
 ## Voice
 
 - **Listening** uses the browser's speech recognition: free, no key. Works in Chrome, Edge and Safari (incl. iPhone). Firefox has none, so the app offers typing instead.
-- **Speaking**: with `ELEVENLABS_API_KEY` set in Vercel, replies use ElevenLabs (natural voice, model `eleven_flash_v2_5`). Optional: `ELEVENLABS_VOICE_ID` to pick a voice. Without a key, the browser's built-in German voice is used.
+- **Speaking**: with `ELEVENLABS_API_KEY` set in Vercel, replies use ElevenLabs (natural voice, model `eleven_flash_v2_5`). Optional: `ELEVENLABS_VOICE_ID` to pick a voice. Without a key, the browser's built-in English voice is used.
 - Replies stream in, and the app starts speaking after the first sentence, so it feels quick.
 - All voice code is in [`components/voice.ts`](components/voice.ts); the conversation loop is in [`components/VoiceView.tsx`](components/VoiceView.tsx).
 

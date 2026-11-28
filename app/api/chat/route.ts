@@ -23,7 +23,7 @@ const Body = z.object({
 export async function POST(req: Request) {
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) {
-    return NextResponse.json({ error: "Ungültige Anfrage" }, { status: 400 });
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
   const { messages, suggested } = parsed.data;
   const encoder = new TextEncoder();
@@ -35,7 +35,7 @@ export async function POST(req: Request) {
         for await (const event of chatStream(getRecipeBook(), messages, suggested)) send(event);
       } catch (err) {
         console.error(err);
-        send({ type: "error", message: "Da ist gerade etwas schiefgegangen. Versuch es bitte gleich nochmal." });
+        send({ type: "error", message: "Something went wrong. Please try again in a moment." });
       } finally {
         controller.close();
       }

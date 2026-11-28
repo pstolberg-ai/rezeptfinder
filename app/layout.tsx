@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Rezeptfinder",
-  description: "Sag, was du da hast, und bekomm ein Rezept aus der Familienküche.",
+  title: "Recipe Finder",
+  description: "Say what you have at home and get a recipe from the family kitchen.",
 };
 
 export const viewport: Viewport = {
@@ -14,7 +14,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de">
+    <html lang="en">
       <body>{children}</body>
     </html>
   );

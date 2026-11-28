@@ -24,21 +24,21 @@ export type Match = {
 /** Does the user's ingredient `h` cover the recipe ingredient `r`? Both normalized. */
 export function covers(h: string, r: string): boolean {
   if (h === r) return true;
-  // Only singular/plural variants count. Compound words are deliberately NOT matched
-  // ("knoblauch" is not "lauch", "milch" is not "kokosmilch"); mapping "Cherrytomaten"
-  // onto "Tomaten" is the language model's job.
+  // Only singular/plural variants count. Partial words are deliberately NOT matched
+  // ("milk" is not "coconut milk", "pepper" is not "bell pepper"); mapping
+  // "cherry tomatoes" onto "Tomatoes" is the language model's job.
   return stem(h) === stem(r);
 }
 
-/** Very small German plural/singular stemmer: "zwiebeln" -> "zwiebel", "eier" -> "ei". */
+/** Very small English plural/singular stemmer: "onions" -> "onion", "tomatoes" -> "tomato". */
 function stem(word: string): string {
   return word
     .split(" ")
     .map((w) => {
       if (w.length < 4) return w;
-      for (const suffix of ["en", "er", "n", "e", "s"]) {
-        if (w.endsWith(suffix)) return w.slice(0, -suffix.length);
-      }
+      if (w.endsWith("ies")) return w.slice(0, -3) + "y";
+      if (w.endsWith("oes")) return w.slice(0, -2);
+      if (w.endsWith("s") && !w.endsWith("ss")) return w.slice(0, -1);
       return w;
     })
     .join(" ");

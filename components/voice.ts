@@ -5,13 +5,13 @@
  *
  * Listening: the browser's speech recognition (Chrome, Edge, Safari incl. iOS). Free, no key.
  * Speaking:  ElevenLabs through /api/tts when ELEVENLABS_API_KEY is set on the server,
- *            otherwise the browser's built-in voice.
+ *            otherwise the browser's built-in English voice.
  *
  * The rest of the app only uses `listen()`, `createSpeaker()` and `SentenceSplitter`,
  * so another provider can be swapped in here without touching the UI.
  */
 
-const LANG = "de-DE";
+const LANG = "en-US";
 
 // ---------- Listening ----------
 
@@ -181,7 +181,7 @@ function speakWithBrowser(sentence: string): Promise<void> {
     if (!("speechSynthesis" in window)) return resolve();
     const u = new SpeechSynthesisUtterance(sentence);
     u.lang = LANG;
-    const voice = pickGermanVoice();
+    const voice = pickVoice();
     if (voice) u.voice = voice;
     u.onend = () => resolve();
     u.onerror = () => resolve();
@@ -206,7 +206,7 @@ function browserSpeaker(): Speaker {
       if (stopped) return;
       const u = new SpeechSynthesisUtterance(sentence);
       u.lang = LANG;
-      const voice = pickGermanVoice();
+      const voice = pickVoice();
       if (voice) u.voice = voice;
       u.rate = 1.05;
       pending++;
@@ -236,10 +236,10 @@ function browserSpeaker(): Speaker {
   return speaker;
 }
 
-function pickGermanVoice(): SpeechSynthesisVoice | undefined {
-  const voices = window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("de"));
+function pickVoice(): SpeechSynthesisVoice | undefined {
+  const voices = window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("en"));
   // Prefer the nicer voices where the system has them.
-  const preferred = [/premium/i, /enhanced/i, /natural/i, /google/i, /anna/i, /helena/i, /petra/i];
+  const preferred = [/premium/i, /enhanced/i, /natural/i, /samantha/i, /google us/i, /google/i, /ava/i];
   for (const re of preferred) {
     const v = voices.find((x) => re.test(x.name));
     if (v) return v;

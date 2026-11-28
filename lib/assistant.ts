@@ -61,7 +61,7 @@ async function extract(ai: Anthropic, book: RecipeBook, messages: ChatMessage[])
       "You read a conversation between a user and a recipe app and extract what the user has at home right now. " +
       "Accumulate ingredients across the whole conversation unless the user says something is gone. " +
       "Map each item to the closest name from the vocabulary when it clearly means the same thing " +
-      '(e.g. "a few eggs" -> "Eier", "canned tomatoes" -> "Tomaten (Dose)", "Hühnchen" -> "Hähnchenbrust"). ' +
+      '(e.g. "a few eggs" -> "Eggs", "a tin of tomatoes" -> "Canned tomatoes", "chicken" -> "Chicken breast"). ' +
       "Keep items that have no match in the vocabulary as the user said them. " +
       "Do not invent ingredients the user did not mention.\n\n" +
       `Vocabulary: ${book.vocabulary.join(", ")}`,
@@ -94,7 +94,7 @@ function replySystemPrompt(ex: Extraction, ranked: Match[]): string {
   return (
     "You are a warm, cheerful kitchen helper in an app that suggests recipes from one family's own recipe collection. " +
     "The user may be talking to you by voice, and your reply is read aloud. " +
-    "Reply in the user's language (German by default) in 2-3 short, natural spoken sentences, like a friend in the kitchen. " +
+    "Reply in English in 2-3 short, natural spoken sentences, like a friend in the kitchen. " +
     "No lists, no markdown, no emojis, no parentheses. " +
     "Suggest only the first recipe from the ranking, mention in one phrase what is missing if anything, " +
     "and you may mention the runner-up in a half sentence. Never invent recipes that are not in the ranking. " +
@@ -144,7 +144,7 @@ function extractOffline(book: RecipeBook, messages: ChatMessage[]): Extraction {
   return {
     have,
     avoid: [],
-    wants_alternative: /\b(was anderes|etwas anderes|nein|lieber nicht|noch was|andere)\b/.test(lastUser),
+    wants_alternative: /\b(something else|anything else|another|different|not that)\b/.test(lastUser),
     max_minutes: null,
     is_about_cooking: true,
   };
@@ -152,11 +152,11 @@ function extractOffline(book: RecipeBook, messages: ChatMessage[]): Extraction {
 
 function offlineReply(ranked: Match[]): string {
   const best = ranked[0];
-  if (!best) return "Dazu habe ich leider noch kein passendes Rezept. Was hast du denn sonst noch da?";
+  if (!best) return "I don't have a recipe for that yet. What else do you have at home?";
   const missing = best.missingRequired.length
-    ? ` Dir fehlt nur noch: ${best.missingRequired.join(", ")}.`
-    : " Du hast alles da!";
-  return `Wie wäre es mit ${best.recipe.title}?${missing}`;
+    ? ` You only need: ${best.missingRequired.join(", ")}.`
+    : " You have everything you need!";
+  return `How about ${best.recipe.title}?${missing}`;
 }
 
 export type ChatEvent =

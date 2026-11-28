@@ -61,7 +61,7 @@ export function useConversation() {
         }),
         signal: controller.signal,
       });
-      if (!res.ok || !res.body) throw new Error("Da ist gerade etwas schiefgegangen.");
+      if (!res.ok || !res.body) throw new Error("Something went wrong.");
 
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
@@ -91,14 +91,14 @@ export function useConversation() {
           update([...withUser, current]);
         }
       }
-      if (!ok) throw new Error("Die Antwort ist abgebrochen.");
+      if (!ok) throw new Error("The answer was cut off.");
     } catch (e) {
       if (controller.signal.aborted) {
         // Interrupted by the user: keep whatever was said so far.
         const last = turnsRef.current.at(-1);
         if (last?.pending) update(last.content ? [...withUser, { ...last, pending: false }] : withUser);
       } else {
-        setError(e instanceof Error ? e.message : "Fehler");
+        setError(e instanceof Error ? e.message : "Error");
         update(withUser);
       }
     } finally {
