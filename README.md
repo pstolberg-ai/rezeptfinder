@@ -71,6 +71,8 @@ npm test                     # data checks and matching tests
 2. Add the environment variable `ANTHROPIC_API_KEY`.
 3. Deploy. The only running cost is the Claude API: two short calls per message, roughly a cent or two each.
 
+After changing environment variables, Vercel only uses them in the next deployment: push a commit, or use "Redeploy" on the newest deployment in the Deployments tab.
+
 To keep it private to the family, turn on Vercel's password protection or share the URL only with them.
 
 ## Voice
