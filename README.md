@@ -2,6 +2,8 @@
 
 Tell the app what you have at home, and it suggests one recipe from a family's own recipe collection.
 
+Live: https://rezeptfinder-black.vercel.app (deploys automatically from `main`).
+
 - **Chat** in German (or any language): "Ich hab Eier, Tomaten und eine Paprika".
 - **Voice**: mic button for speaking and a "read answers aloud" toggle, using the browser's built-in speech (Chrome, Edge, Safari).
 - **Recipe card** with what's missing, the full ingredient list and the steps.
